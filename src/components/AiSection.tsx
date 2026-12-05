@@ -5,7 +5,7 @@ import { aiCapabilities } from "@/lib/data";
 import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 function CapabilityIcon({ type }: { type: (typeof aiCapabilities)[number]["icon"] }) {
-  const cls = "h-5 w-5 text-purple-300";
+  const cls = "h-5 w-5 text-[#8c4b1e]";
   if (type === "brain") return <BrainCircuit className={cls} />;
   if (type === "layers") return <Layers3 className={cls} />;
   if (type === "code") return <Code2 className={cls} />;
@@ -22,10 +22,10 @@ export default function AiSection() {
             <div className="grid gap-6 lg:grid-cols-[190px_repeat(5,1fr)] lg:items-start">
               {/* Left Intro */}
               <div>
-                <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-purple-400">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#a4632d]">
                   / AI &amp; GenAI Engineering
                 </span>
-                <p className="mt-2.5 text-[12px] leading-[1.65] text-[#b4b2c7]">
+                <p className="mt-2.5 text-[12px] leading-[1.65] text-[#5c4636]">
                   Applying Generative AI in real-world workflows to build practical, reliable
                   solutions and improve engineering productivity.
                 </p>
@@ -40,15 +40,15 @@ export default function AiSection() {
                   <StaggerItem
                     key={item.title}
                     hoverLift={false}
-                    className="group lg:border-l lg:border-white/[0.08] lg:px-4 lg:first:pl-4"
+                    className="group lg:border-l lg:border-[#8c5c32]/18 lg:px-4 lg:first:pl-4"
                   >
-                    <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-transform duration-200 group-hover:scale-105 group-hover:border-purple-300/50">
+                    <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl border border-[#c98643]/35 bg-[#f7e7d3] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] transition-transform duration-200 group-hover:scale-105">
                       <CapabilityIcon type={item.icon} />
                     </div>
-                    <h3 className="text-[12.5px] font-bold leading-snug text-white">
+                    <h3 className="text-[12.5px] font-bold leading-snug text-[#2d1e14]">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-[11px] leading-[1.55] text-[#a9a6bf]">
+                    <p className="mt-1.5 text-[11px] leading-[1.55] text-[#5c4636]">
                       {item.text}
                     </p>
                   </StaggerItem>
