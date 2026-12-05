@@ -251,88 +251,92 @@ export default function HeroSection() {
             </pre>
           </div>
 
-          {/* 3D Floating Perimeter Tiles (sm+ viewports only) */}
+          {/* 3D Floating Organic Tiles (some overlapping empty editor corners for layered depth) */}
           <div className="hidden sm:block">
-            <FloatingBadge duration={4.4} offset={5} className="absolute top-2 left-8 z-30">
-              <div className="app-tile-3d flex h-13 w-13 items-center justify-center rounded-2xl bg-[#F7DF1E] text-base font-black text-[#1f1916]">
+            <FloatingBadge duration={4.4} offset={5} className="absolute top-1 left-6 z-30">
+              <div className="app-tile-3d flex h-13 w-13 -rotate-6 items-center justify-center rounded-2xl bg-[#F7DF1E] text-base font-black text-[#1f1916]">
                 JS
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={4.8} offset={6} delay={0.3} className="absolute top-1 left-[28%] z-30">
-              <div className="app-tile-3d flex h-13 w-13 items-center justify-center rounded-2xl bg-[#3178C6] text-base font-black text-white">
+            <FloatingBadge duration={4.8} offset={6} delay={0.3} className="absolute top-0 left-[38%] z-30">
+              <div className="app-tile-3d flex h-13 w-13 rotate-3 items-center justify-center rounded-2xl bg-[#3178C6] text-base font-black text-white">
                 TS
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={4.2} offset={5} delay={0.6} className="absolute top-2 left-[49%] z-30">
-              <div className="app-tile-3d flex h-14 w-14 items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
+            {/* Overlapping top-left editor frame */}
+            <FloatingBadge duration={4.2} offset={5} delay={0.6} className="absolute top-14 left-[20%] z-30">
+              <div className="app-tile-3d flex h-14 w-14 -rotate-3 items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
                 <TechLogo name="react" className="h-8 w-8" />
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={5.1} offset={6} delay={0.2} className="absolute top-4 right-20 z-30">
-              <div className="app-tile-3d flex h-13 w-13 items-center justify-center rounded-2xl bg-[#181512]">
+            {/* Overlapping top-right editor header corner */}
+            <FloatingBadge duration={5.1} offset={6} delay={0.2} className="absolute top-14 right-14 z-30">
+              <div className="app-tile-3d flex h-13 w-13 rotate-6 items-center justify-center rounded-2xl bg-[#181512]">
                 <TechLogo name="nextjs" className="h-7 w-7" />
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={4.5} offset={5} delay={0.5} className="absolute top-[28%] left-1 z-30">
-              <div className="app-tile-3d flex h-13 w-13 items-center justify-center rounded-2xl bg-[#2B3427]">
+            <FloatingBadge duration={4.5} offset={5} delay={0.5} className="absolute top-[28%] left-2 z-30">
+              <div className="app-tile-3d flex h-13 w-13 -rotate-6 items-center justify-center rounded-2xl bg-[#2B3427]">
                 <TechLogo name="nodejs" className="h-7 w-7" />
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={4.9} offset={6} delay={0.4} className="absolute top-[25%] right-1 z-30">
-              <div className="app-tile-3d flex h-14 w-14 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
+            <FloatingBadge duration={4.9} offset={6} delay={0.4} className="absolute top-[30%] right-1 z-30">
+              <div className="app-tile-3d flex h-14 w-14 rotate-3 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
                 <TechLogo name="nestjs" className="h-7 w-7" />
                 <span className="mt-0.5 text-[8px] font-bold text-[#3d2a1c]">NestJS</span>
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={4.6} offset={5} delay={0.7} className="absolute bottom-22 left-0 z-30">
-              <div className="app-tile-3d flex h-14 w-14 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9] px-1">
+            {/* Overlapping bottom-left editor corner */}
+            <FloatingBadge duration={4.6} offset={5} delay={0.7} className="absolute bottom-16 left-5 z-30">
+              <div className="app-tile-3d flex h-14 w-14 -rotate-3 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9] px-1">
                 <Cpu className="h-5 w-5 text-[#3b2516]" />
                 <span className="mt-1 text-[7.5px] font-bold text-[#3d2a1c]">AI / GenAI</span>
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={5.2} offset={6} delay={0.3} className="absolute right-1 bottom-22 z-30">
-              <div className="app-tile-3d flex h-14 w-14 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
+            {/* Overlapping bottom-right empty editor space */}
+            <FloatingBadge duration={5.2} offset={6} delay={0.3} className="absolute right-7 bottom-24 z-30">
+              <div className="app-tile-3d flex h-14 w-14 -rotate-6 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
                 <TechLogo name="docker" className="h-6 w-7" />
                 <span className="mt-0.5 text-[8px] font-bold text-[#3d2a1c]">Docker</span>
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={4.3} offset={5} delay={0.8} className="absolute bottom-3 left-6 z-30">
-              <div className="app-tile-3d flex h-13 w-15 items-center justify-center rounded-2xl border border-white bg-[#fffdf9] px-2">
+            <FloatingBadge duration={4.3} offset={5} delay={0.8} className="absolute bottom-4 left-12 z-30">
+              <div className="app-tile-3d flex h-13 w-15 rotate-2 items-center justify-center rounded-2xl border border-white bg-[#fffdf9] px-2">
                 <TechLogo name="aws" className="h-7 w-9" />
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={4.7} offset={5} delay={0.5} className="absolute bottom-1 left-[25%] z-30">
-              <div className="app-tile-3d flex h-14 w-15 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
+            <FloatingBadge duration={4.7} offset={5} delay={0.5} className="absolute bottom-1 left-[31%] z-30">
+              <div className="app-tile-3d flex h-14 w-15 -rotate-3 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
                 <TechLogo name="postgres" className="h-6 w-6" />
                 <span className="text-[7px] font-bold text-[#3d2a1c]">PostgreSQL</span>
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={4.8} offset={5} delay={0.9} className="absolute bottom-1 left-[46%] z-30">
-              <div className="app-tile-3d flex h-14 w-14 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
+            <FloatingBadge duration={4.8} offset={5} delay={0.9} className="absolute bottom-5 left-[49%] z-30">
+              <div className="app-tile-3d flex h-14 w-14 rotate-3 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
                 <TechLogo name="mongodb" className="h-6 w-6" />
                 <span className="text-[7px] font-bold text-[#3d2a1c]">MongoDB</span>
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={5.0} offset={6} delay={0.2} className="absolute right-[26%] bottom-1 z-30">
-              <div className="app-tile-3d flex h-14 w-15 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
+            <FloatingBadge duration={5.0} offset={6} delay={0.2} className="absolute right-[22%] bottom-2 z-30">
+              <div className="app-tile-3d flex h-14 w-15 -rotate-2 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
                 <TechLogo name="kubernetes" className="h-6 w-6" />
                 <span className="mt-0.5 text-[7px] font-bold text-[#3d2a1c]">Kubernetes</span>
               </div>
             </FloatingBadge>
 
-            <FloatingBadge duration={4.4} offset={5} delay={0.6} className="absolute right-10 bottom-4 z-30">
-              <div className="app-tile-3d flex h-14 w-14 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
+            <FloatingBadge duration={4.4} offset={5} delay={0.6} className="absolute right-2 bottom-2 z-30">
+              <div className="app-tile-3d flex h-14 w-14 rotate-6 flex-col items-center justify-center rounded-2xl border border-white bg-[#fffdf9]">
                 <TechLogo name="terraform" className="h-6 w-6" />
                 <span className="mt-0.5 text-[7px] font-bold text-[#3d2a1c]">Terraform</span>
               </div>
