@@ -167,16 +167,20 @@ export default function HeroSection() {
                       <span className="text-emerald-300">&quot;Full Stack Engineer&quot;</span>,
                       {"\n  "}
                       <span className="text-indigo-300">stack</span>: [
+                      <span className="text-amber-300">&quot;JS/TS&quot;</span>,{" "}
                       <span className="text-amber-300">&quot;React&quot;</span>,{" "}
                       <span className="text-amber-300">&quot;Next.js&quot;</span>,{"\n    "}
+                      <span className="text-amber-300">&quot;Node.js&quot;</span>,{" "}
                       <span className="text-amber-300">&quot;NestJS&quot;</span>,{" "}
-                      <span className="text-amber-300">&quot;AWS&quot;</span>],{"\n  "}
+                      <span className="text-amber-300">&quot;AWS&quot;</span>,{"\n  "}
+                      <span className="text-amber-300">&quot;AI&quot;</span>],{"\n  "}
                       <span className="text-indigo-300">focus</span>: [
                       <span className="text-emerald-300">&quot;Scalable Products&quot;</span>,
                       {"\n    "}
                       <span className="text-emerald-300">&quot;Workflow Automation&quot;</span>,
                       {"\n    "}
-                      <span className="text-emerald-300">&quot;AI / GenAI&quot;</span>],{"\n  "}
+                      <span className="text-emerald-300">&quot;AI / GenAI Applications&quot;</span>,{"\n  "}
+                      <span className="text-emerald-300">&quot;Cloud & DevOps&quot;</span>],{"\n  "}
                       <span className="text-indigo-300">experience</span>:{" "}
                       <span className="text-pink-300">&quot;5+ years&quot;</span>
                       {"\n}"}

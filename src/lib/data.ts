@@ -120,8 +120,10 @@ export const experience: ExperienceItem[] = [
     current: true,
     points: [
       "Spearheaded the DAZN Offer Automation Portal (React, TypeScript, Node.js) for global promotional campaigns across DAZN Group brands, automating workflows and reducing campaign turnaround time by 70%.",
-      "Own and maintain DAZN for Business (B2B) commercial platform serving venues across 10+ markets, contributing to a business supporting $150M annual revenue.",
-      "Built Pay-Per-View (PPV) purchase workflows, implemented localization & accessibility, and improved SEO and sales conversion across markets.",
+      "Build and maintain DAZN for Business (B2B) products across ~12 countries, supporting localized content, market-specific user journeys, and products associated with approximately $150M in annual wholesale revenue.",
+      "Led the end-to-end revamp of market-tailored landing pages and multiple UI experiences with responsive, mobile-first design, accessibility, SEO, and scalable frontend architecture.",
+      "Developed and enhanced user registration and sign-up onboarding (including content pairing), My Account (profile management, subscription & manage-subscription flows, device pairing, user preferences), and end-to-end Pay-Per-View (PPV) workflows, improving sales conversion.",
+      "Worked across full-stack frontend and backend services using React.js, Next.js, TypeScript, Node.js, Express.js, GraphQL, SQL, and Microservices.",
     ],
   },
   {
@@ -132,9 +134,11 @@ export const experience: ExperienceItem[] = [
     location: "Bengaluru, India",
     current: false,
     points: [
-      "Built a complex React frontend and Node.js backend platform from scratch using AWS services and custom database schema.",
-      "Integrated Okta for authentication and authorization; followed TDD to maintain high code quality.",
-      "Collaborated with a US-based client to deliver scalable solutions and streamline CI/CD pipelines.",
+      "Worked as a Full-Stack Developer across two projects, building React.js frontend applications and Node.js backend services with custom database schema design.",
+      "Developed greenfield platform features from scratch for a US-based client on AWS Cloud, building scalable serverless API endpoints with AWS Lambda and API Gateway.",
+      "Enhanced and maintained an existing production platform by shipping new features, resolving bugs and defects, streamlining CI/CD pipelines, and managing AWS Cloud deployments.",
+      "Integrated Okta Identity for authentication and authorization while following Test-Driven Development (TDD) practices to maintain high code quality.",
+      "Contributed to the technical hiring process by evaluating technical assignments and conducting candidate interviews.",
     ],
   },
   {
@@ -145,8 +149,10 @@ export const experience: ExperienceItem[] = [
     location: "Bengaluru, India",
     current: false,
     points: [
-      "Built features across React projects (client & admin portals), 3 WordPress sites and React Native features.",
-      "Collaborated with senior engineers on component reusability, API consumption and cross-browser testing.",
+      "Built frontend features, fixed bugs and defects, and implemented off-page SEO across React.js portals (Client LegalSalah and Admin LegalSalah) with clean, scalable code.",
+      "Developed three WordPress websites from scratch (blog.testunity.com, blog.legalsalah.com, and mindekk.com), including migrating a 5-year-old blog database and content to blog.testunity.com.",
+      "Built new features and resolved defects on React Native mobile applications for international clients.",
+      "Collaborated with senior engineers on component reusability, API consumption, and cross-browser testing.",
     ],
   },
 ];
