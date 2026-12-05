@@ -19,7 +19,7 @@ export default function Portfolio({
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen">
-        <div className="warm-backdrop" aria-hidden="true" />
+        <div className="theme-backdrop" aria-hidden="true" />
         <Navbar />
         <main>
           <HeroSection />

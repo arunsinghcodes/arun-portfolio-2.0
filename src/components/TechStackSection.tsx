@@ -6,7 +6,7 @@ import { TechLogo } from "./TechIcons";
 import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 function CategoryHeaderIcon({ id }: { id: string }) {
-  const cls = "h-4.5 w-4.5 shrink-0 text-[#a4632d]";
+  const cls = "h-4.5 w-4.5 shrink-0 text-[var(--accent)]";
   if (id === "frontend") return <Monitor className={cls} />;
   if (id === "backend") return <Layers3 className={cls} />;
   if (id === "cloud") return <Cloud className={cls} />;
@@ -21,15 +21,15 @@ export default function TechStackSection() {
       <div className="mx-auto grid max-w-[1220px] gap-6 px-5 sm:px-7 lg:grid-cols-[175px_1fr] lg:items-start">
         {/* Left Sidebar Heading */}
         <Reveal className="pt-1">
-          <h2 className="text-[19px] font-bold tracking-tight text-[#2d1e14]">
-            <span className="font-mono text-[#a4632d]">/</span> Tech Stack
+          <h2 className="text-[19px] font-bold tracking-tight text-[var(--text-primary)]">
+            <span className="font-mono text-[var(--accent)]">/</span> Tech Stack
           </h2>
-          <p className="mt-2.5 text-[12px] leading-[1.6] text-[#6d5442]">
+          <p className="mt-2.5 text-[12px] leading-[1.6] text-[var(--text-muted)]">
             Technologies and tools I use to design, build, automate and deliver scalable products.
           </p>
         </Reveal>
 
-        {/* 6 Warm Neo-Glass Tech Category Cards */}
+        {/* 6 Neo-Glass Tech Category Cards */}
         <StaggerContainer
           stagger={0.06}
           className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.35fr_1.05fr_1.05fr_0.82fr_1.25fr_0.82fr]"
@@ -42,7 +42,7 @@ export default function TechStackSection() {
               <div>
                 <div className="flex items-center gap-2">
                   <CategoryHeaderIcon id={group.id} />
-                  <h3 className="text-[13.5px] font-bold tracking-tight text-[#3b2516]">
+                  <h3 className="text-[13.5px] font-bold tracking-tight text-[var(--text-primary)]">
                     {group.title}
                   </h3>
                 </div>
@@ -68,7 +68,7 @@ export default function TechStackSection() {
                 </div>
               </div>
 
-              <p className="mt-1 text-left text-[11px] leading-[1.5] text-[#5c4636]">
+              <p className="mt-1 text-left text-[11px] leading-[1.5] text-[var(--text-secondary)]">
                 {group.summary}
               </p>
             </StaggerItem>

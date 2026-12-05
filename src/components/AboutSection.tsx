@@ -6,7 +6,7 @@ import { heroStats } from "@/lib/data";
 import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 function StatIcon({ type }: { type: (typeof heroStats)[number]["icon"] }) {
-  const cls = "h-5 w-5 text-[#a4632d]";
+  const cls = "h-5 w-5 text-[var(--accent)]";
   if (type === "zap") return <Zap className={cls} />;
   if (type === "trending") return <TrendingUp className={cls} />;
   if (type === "chart") return <LineChart className={cls} />;
@@ -15,7 +15,11 @@ function StatIcon({ type }: { type: (typeof heroStats)[number]["icon"] }) {
 
 export default function AboutSection({ hasProfilePhoto }: { hasProfilePhoto: boolean }) {
   return (
-    <section id="about" className="section-divider border-b border-[#8c5c32]/15 py-10 lg:py-12">
+    <section
+      id="about"
+      style={{ borderColor: "var(--divider)" }}
+      className="section-divider border-b py-10 lg:py-12"
+    >
       <div className="mx-auto grid max-w-[1220px] items-center gap-8 px-5 sm:px-7 lg:grid-cols-[240px_1fr_320px] lg:gap-8">
         {/* Profile Photo Frame */}
         <Reveal>
@@ -32,15 +36,15 @@ export default function AboutSection({ hasProfilePhoto }: { hasProfilePhoto: boo
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3b2516]/25 via-transparent to-amber-200/10"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/10"
                 />
               </div>
             ) : (
-              <div className="relative flex aspect-[5/4] w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#f8ebd9] to-[#efe0cb] p-4">
-                <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[#a4632d]/30 bg-white/80 text-2xl font-extrabold tracking-tight text-[#3b2516]">
+              <div className="relative flex aspect-[5/4] w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-[var(--accent-soft-bg)] p-4">
+                <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--accent-soft-border)] bg-[var(--bg-canvas)] text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
                   AS
                 </div>
-                <span className="mt-2.5 font-mono text-[10px] tracking-[0.16em] text-[#7a6352]">
+                <span className="mt-2.5 font-mono text-[10px] tracking-[0.16em] text-[var(--text-muted)]">
                   ARUN KUMAR SINGH
                 </span>
               </div>
@@ -51,47 +55,47 @@ export default function AboutSection({ hasProfilePhoto }: { hasProfilePhoto: boo
         {/* Bio Column */}
         <Reveal delay={0.08} className="min-w-0">
           <div>
-            <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#a4632d]">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[var(--accent)]">
               / About Me
             </span>
-            <h2 className="mt-1.5 text-[23px] font-extrabold leading-[1.2] tracking-[-0.025em] text-[#2d1e14] sm:text-[26px]">
+            <h2 className="mt-1.5 text-[23px] font-extrabold leading-[1.2] tracking-[-0.025em] text-[var(--text-primary)] sm:text-[26px]">
               A builder, problem solver and product engineer.
             </h2>
-            <p className="mt-3 text-[13px] leading-[1.7] text-[#5c4636]">
+            <p className="mt-3 text-[13px] leading-[1.7] text-[var(--text-secondary)]">
               I&apos;m Arun Kumar Singh, a Software Engineer at DAZN, passionate about building
               robust, scalable and user-focused solutions. I enjoy working across the stack,
               automating real-world workflows and integrating Generative AI to solve complex
               problems.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] font-semibold text-[#3d2a1c]">
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] font-semibold text-[var(--text-primary)]">
               <span className="neo-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1">
-                <MapPin className="h-3.5 w-3.5 text-[#a4632d]" />
+                <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" />
                 Hyderabad, India
               </span>
               <span className="neo-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1">
-                <BriefcaseBusiness className="h-3.5 w-3.5 text-[#a4632d]" />
+                <BriefcaseBusiness className="h-3.5 w-3.5 text-[var(--accent)]" />
                 5+ Years of Professional Experience
               </span>
             </div>
           </div>
         </Reveal>
 
-        {/* 2x2 Warm Neo-Glass Stats Grid */}
-        <StaggerContainer className="glass-card grid grid-cols-2 divide-x divide-y divide-[#8c5c32]/15 overflow-hidden rounded-2xl">
+        {/* 2x2 Neo-Glass Stats Grid */}
+        <StaggerContainer className="glass-card grid grid-cols-2 divide-x divide-y divide-[var(--divider)] overflow-hidden rounded-2xl">
           {heroStats.map((stat) => (
             <StaggerItem
               key={stat.label}
               hoverLift={false}
-              className="flex items-start gap-2.5 p-4 transition-colors hover:bg-[#f4dec3]/35"
+              className="flex items-start gap-2.5 p-4 transition-colors hover:bg-[var(--accent-hover-bg)]"
             >
               <div className="mt-0.5 shrink-0">
                 <StatIcon type={stat.icon} />
               </div>
               <div>
-                <div className="text-[22px] font-extrabold leading-none tracking-tight text-[#2d1e14]">
+                <div className="text-[22px] font-extrabold leading-none tracking-tight text-[var(--text-primary)]">
                   {stat.value}
                 </div>
-                <div className="mt-1.5 text-[11px] leading-[1.35] text-[#6d5442]">
+                <div className="mt-1.5 text-[11px] leading-[1.35] text-[var(--text-muted)]">
                   {stat.label}
                 </div>
               </div>

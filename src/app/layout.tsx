@@ -44,10 +44,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF4EC",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF4EC" },
+    { media: "(prefers-color-scheme: dark)", color: "#14100D" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('portfolio-theme');
+    if (stored === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -55,9 +71,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${manrope.variable} ${jetbrainsMono.variable} ${satisfy.variable}`}
     >
-      <body className="antialiased selection:bg-amber-300/40 selection:text-[#2D1E14]">
+      <body className="antialiased selection:bg-amber-300/40 selection:text-[var(--text-primary)]">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {children}
       </body>
     </html>

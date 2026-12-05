@@ -38,7 +38,7 @@ export function TechLogo({
     case "nextjs":
       return (
         <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
-          <circle cx="18" cy="18" r="14.5" fill="#181512" />
+          <circle cx="18" cy="18" r="14.5" fill="#181512" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
           <path
             d="M12.5 24V12L25.2 27.8"
             stroke="#FFFFFF"
@@ -171,7 +171,7 @@ export function TechLogo({
             x="18"
             y="24"
             textAnchor="middle"
-            fill="#2D1E14"
+            fill="var(--icon-ink)"
             fontSize="18"
             fontWeight="500"
             letterSpacing="-1"
@@ -189,7 +189,7 @@ export function TechLogo({
             x="28"
             y="21"
             textAnchor="middle"
-            fill="#3B2516"
+            fill="var(--icon-ink)"
             fontSize="14.5"
             fontWeight="600"
             letterSpacing="0.5"
@@ -207,7 +207,7 @@ export function TechLogo({
             x="22"
             y="18"
             textAnchor="middle"
-            fill="#232F3E"
+            fill="var(--icon-ink)"
             fontSize="15"
             fontWeight="800"
             letterSpacing="-0.5"
@@ -340,10 +340,10 @@ export function TechLogo({
     case "sql":
       return (
         <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
-          <ellipse cx="18" cy="9.5" rx="10" ry="3.6" stroke="#3B2516" strokeWidth="1.7" />
-          <path d="M8 9.5V26.5C8 28.5 12.5 30.1 18 30.1C23.5 30.1 28 28.5 28 26.5V9.5" stroke="#3B2516" strokeWidth="1.7" />
-          <path d="M8 15.2C8 17.2 12.5 18.8 18 18.8C23.5 18.8 28 17.2 28 15.2" stroke="#3B2516" strokeWidth="1.7" />
-          <path d="M8 20.9C8 22.9 12.5 24.5 18 24.5C23.5 24.5 28 22.9 28 20.9" stroke="#3B2516" strokeWidth="1.7" />
+          <ellipse cx="18" cy="9.5" rx="10" ry="3.6" stroke="var(--icon-ink)" strokeWidth="1.7" />
+          <path d="M8 9.5V26.5C8 28.5 12.5 30.1 18 30.1C23.5 30.1 28 28.5 28 26.5V9.5" stroke="var(--icon-ink)" strokeWidth="1.7" />
+          <path d="M8 15.2C8 17.2 12.5 18.8 18 18.8C23.5 18.8 28 17.2 28 15.2" stroke="var(--icon-ink)" strokeWidth="1.7" />
+          <path d="M8 20.9C8 22.9 12.5 24.5 18 24.5C23.5 24.5 28 22.9 28 20.9" stroke="var(--icon-ink)" strokeWidth="1.7" />
         </svg>
       );
 
@@ -367,7 +367,7 @@ export function TechLogo({
     case "openai":
       return (
         <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
-          <g stroke="#2D1E14" strokeWidth="1.8" strokeLinejoin="round">
+          <g stroke="var(--icon-ink)" strokeWidth="1.8" strokeLinejoin="round">
             <path d="M18 5.2L23.2 8.2V14.2L18 17.2L12.8 14.2V8.2L18 5.2Z" />
             <path d="M23.2 8.2L28.4 11.2V17.2L23.2 20.2L18 17.2V11.2L23.2 8.2Z" />
             <path d="M28.4 17.2V23.2L23.2 26.2L18 23.2V17.2L23.2 14.2L28.4 17.2Z" />
@@ -398,11 +398,11 @@ export function TechLogo({
         <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
           <path
             d="M10.5 13.5C10.5 9.6 13.8 7 18 7C22.2 7 25.5 9.6 25.5 13.5V16.5C27.4 17 29 18.5 29 20.8C29 23.6 26.5 26 22.8 26.8C21.3 27.6 19.7 28 18 28C16.3 28 14.7 27.6 13.2 26.8C9.5 26 7 23.6 7 20.8C7 18.5 8.6 17 10.5 16.5V13.5Z"
-            fill="#2D1E14"
+            fill="var(--icon-ink)"
           />
-          <rect x="11.2" y="13.8" width="5.6" height="4.8" rx="1.8" fill="#FFFDF9" />
-          <rect x="19.2" y="13.8" width="5.6" height="4.8" rx="1.8" fill="#FFFDF9" />
-          <path d="M15.2 22.5H20.8" stroke="#FFFDF9" strokeWidth="2" strokeLinecap="round" />
+          <rect x="11.2" y="13.8" width="5.6" height="4.8" rx="1.8" fill="var(--bg-canvas)" />
+          <rect x="19.2" y="13.8" width="5.6" height="4.8" rx="1.8" fill="var(--bg-canvas)" />
+          <path d="M15.2 22.5H20.8" stroke="var(--bg-canvas)" strokeWidth="2" strokeLinecap="round" />
         </svg>
       );
 
@@ -436,13 +436,13 @@ export function TechLogo({
     case "okta":
       return (
         <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
-          <g stroke="#2D1E14" strokeWidth="2.1" strokeLinecap="round">
+          <g stroke="var(--icon-ink)" strokeWidth="2.1" strokeLinecap="round">
             {Array.from({ length: 12 }, (_, idx) => {
               const angle = (idx * 30 * Math.PI) / 180;
-              const x1 = 18 + Math.cos(angle) * 6.8;
-              const y1 = 18 + Math.sin(angle) * 6.8;
-              const x2 = 18 + Math.cos(angle) * 12.5;
-              const y2 = 18 + Math.sin(angle) * 12.5;
+              const x1 = (18 + Math.cos(angle) * 6.8).toFixed(2);
+              const y1 = (18 + Math.sin(angle) * 6.8).toFixed(2);
+              const x2 = (18 + Math.cos(angle) * 12.5).toFixed(2);
+              const y2 = (18 + Math.sin(angle) * 12.5).toFixed(2);
               return <line key={idx} x1={x1} y1={y1} x2={x2} y2={y2} />;
             })}
           </g>
@@ -456,7 +456,7 @@ export function TechLogo({
             fillRule="evenodd"
             clipRule="evenodd"
             d="M18 4.5C10.5 4.5 4.5 10.5 4.5 18C4.5 24 8.4 29 13.7 30.8C14.4 30.9 14.6 30.5 14.6 30.1V27.5C10.9 28.3 10.1 25.9 10.1 25.9C9.5 24.3 8.6 23.9 8.6 23.9C7.4 23.1 8.7 23.1 8.7 23.1C10 23.2 10.7 24.5 10.7 24.5C11.9 26.5 13.8 25.9 14.6 25.6C14.7 24.7 15.1 24.1 15.5 23.8C12.5 23.5 9.4 22.3 9.4 17.1C9.4 15.6 9.9 14.4 10.8 13.5C10.7 13.2 10.2 11.7 10.9 9.9C10.9 9.9 12.1 9.5 14.7 11.3C15.8 11 16.9 10.8 18 10.8C19.1 10.8 20.2 11 21.3 11.3C23.9 9.5 25.1 9.9 25.1 9.9C25.8 11.7 25.3 13.2 25.2 13.5C26.1 14.4 26.6 15.6 26.6 17.1C26.6 22.3 23.5 23.5 20.5 23.8C21 24.2 21.4 25.1 21.4 26.4V30.1C21.4 30.5 21.6 30.9 22.3 30.8C27.6 29 31.5 24 31.5 18C31.5 10.5 25.5 4.5 18 4.5Z"
-            fill="#1F1916"
+            fill="var(--icon-ink)"
           />
         </svg>
       );
@@ -478,7 +478,7 @@ export function CompanyBadge({
   if (type === "dazn") {
     return (
       <div
-        className={`${box} flex shrink-0 items-center justify-center border border-[#4a3220]/30 bg-[#1c140e] p-1.5 shadow-[0_8px_18px_-6px_rgba(45,30,20,0.35)]`}
+        className={`${box} flex shrink-0 items-center justify-center border border-[#4a3220]/30 bg-[#1c140e] p-1.5 shadow-[0_8px_18px_-6px_rgba(45,30,20,0.35)] dark:border-[#d69e66]/25`}
       >
         <Image
           src="/logos/dazn.svg"
@@ -493,7 +493,7 @@ export function CompanyBadge({
 
   if (type === "dg") {
     return (
-      <div className="flex h-11 shrink-0 items-center justify-center rounded-xl border border-[#a46e3e]/25 bg-[#fffdf9] px-2.5 shadow-[0_8px_18px_-6px_rgba(94,58,28,0.14)]">
+      <div className="flex h-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[#fffdf9] px-2.5 shadow-[0_8px_18px_-6px_rgba(94,58,28,0.14)] dark:bg-[#241c17]">
         <Image
           src="/logos/datagrokr.svg"
           alt="DataGrokr"
@@ -507,7 +507,7 @@ export function CompanyBadge({
 
   if (type === "tu") {
     return (
-      <div className="flex h-11 shrink-0 items-center justify-center rounded-xl border border-[#a46e3e]/25 bg-[#fffdf9] px-3 shadow-[0_8px_18px_-6px_rgba(94,58,28,0.14)]">
+      <div className="flex h-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[#fffdf9] px-3 shadow-[0_8px_18px_-6px_rgba(94,58,28,0.14)]">
         <Image
           src="/logos/testunity.svg"
           alt="TestUnity"
@@ -522,11 +522,11 @@ export function CompanyBadge({
   if (type === "ai") {
     return (
       <div
-        className={`${box} flex shrink-0 items-center justify-center border border-[#c27838]/35 bg-[#f9ead8] text-[#8c4b1e]`}
+        className={`${box} flex shrink-0 items-center justify-center border border-[var(--accent-soft-border)] bg-[var(--accent-soft-bg)] text-[var(--accent-strong)]`}
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
           <path d="M9 3h6M10 3v5.5L5.4 17.3A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.8-2.7L14 8.5V3" />
-          <path d="M8.5 14h7" stroke="#A4632D" />
+          <path d="M8.5 14h7" stroke="var(--accent)" />
         </svg>
       </div>
     );
@@ -535,7 +535,7 @@ export function CompanyBadge({
   if (type === "micro") {
     return (
       <div
-        className={`${box} flex shrink-0 items-center justify-center border border-sky-600/25 bg-sky-50 text-sky-700`}
+        className={`${box} flex shrink-0 items-center justify-center border border-sky-600/25 bg-sky-50 text-sky-700 dark:border-sky-400/30 dark:bg-sky-950/35 dark:text-sky-300`}
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
           <path d="m12 2 9 4.5-9 4.5-9-4.5L12 2Z" />
@@ -548,7 +548,7 @@ export function CompanyBadge({
 
   return (
     <div
-      className={`${box} flex shrink-0 items-center justify-center border border-emerald-600/25 bg-emerald-50 text-emerald-700`}
+      className={`${box} flex shrink-0 items-center justify-center border border-emerald-600/25 bg-emerald-50 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-950/30 dark:text-emerald-300`}
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
         <rect x="3" y="4" width="18" height="16" rx="2" />
