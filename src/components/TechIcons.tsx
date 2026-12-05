@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 export function TechLogo({
   name,
@@ -459,38 +460,43 @@ export function CompanyBadge({
   if (type === "dazn") {
     return (
       <div
-        className={`${box} flex shrink-0 items-center justify-center border border-white/25 bg-[#0c0e1a] shadow-[0_0_20px_rgba(168,85,247,0.16)]`}
+        className={`${box} flex shrink-0 items-center justify-center border border-white/25 bg-[#0c0e1a] p-1.5 shadow-[0_0_20px_rgba(168,85,247,0.16)]`}
       >
-        <div className="border-[1.8px] border-white px-1 py-0.5 text-[9px] font-black leading-none tracking-tighter text-white">
-          DAZN
-        </div>
+        <Image
+          src="/logos/dazn.svg"
+          alt="DAZN"
+          width={28}
+          height={28}
+          className="h-full w-full object-contain"
+        />
       </div>
     );
   }
 
   if (type === "dg") {
     return (
-      <div
-        className={`${box} flex shrink-0 items-center justify-center border border-purple-400/25 bg-[#121325]`}
-      >
-        <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none" aria-hidden="true">
-          <circle cx="14" cy="14" r="9.5" stroke="#38BDF8" strokeWidth="1.6" strokeDasharray="4 2" />
-          <path
-            d="M9.5 14.5C9.5 11.7 11.7 9.5 14.5 9.5H17.5V18.5H14.5C11.7 18.5 9.5 16.3 9.5 14.5Z"
-            stroke="#C084FC"
-            strokeWidth="1.7"
-          />
-        </svg>
+      <div className="flex h-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/25 bg-[#101324] px-2.5 shadow-[0_0_20px_rgba(32,165,222,0.12)]">
+        <Image
+          src="/logos/datagrokr.svg"
+          alt="DataGrokr"
+          width={92}
+          height={26}
+          className="h-6 w-auto object-contain"
+        />
       </div>
     );
   }
 
   if (type === "tu") {
     return (
-      <div
-        className={`${box} flex shrink-0 items-center justify-center border border-indigo-400/25 bg-[#111326] text-xs font-extrabold tracking-tight text-indigo-300`}
-      >
-        TU
+      <div className="flex h-11 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/95 px-3 shadow-[0_0_20px_rgba(237,102,37,0.14)]">
+        <Image
+          src="/logos/testunity.svg"
+          alt="TestUnity"
+          width={126}
+          height={14}
+          className="h-3.5 w-auto object-contain"
+        />
       </div>
     );
   }
