@@ -110,7 +110,7 @@ export default function Navbar() {
           </button>
 
           <a
-            href="/resume.pdf"
+            href="/resume/ArunKumarSingh_Resume_FullStack.pdf"
             target="_blank"
             rel="noreferrer"
             className="neo-glass-pill inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] sm:gap-2 sm:px-3.5 sm:py-2 sm:text-[12px]"

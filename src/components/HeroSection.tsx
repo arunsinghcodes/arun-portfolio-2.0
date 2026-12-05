@@ -156,7 +156,7 @@ export default function HeroSection() {
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
-              href="/resume.pdf"
+              href="/resume/ArunKumarSingh_Resume_FullStack.pdf"
               target="_blank"
               rel="noreferrer"
               className="neo-glass-pill inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-[12.5px] font-semibold text-[var(--text-primary)] sm:text-[13px]"

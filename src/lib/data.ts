@@ -232,6 +232,9 @@ export const projects: ProjectItem[] = [
       "Persisted evidence snapshots, results and model metadata",
       "Human-in-the-loop review: AI output remains decision support",
     ],
+    link: "https://github.com/arunsinghcodes/loreal-claims-intelligence-engine",
+    linkLabel: "GitHub repository",
+    github: "https://github.com/arunsinghcodes/loreal-claims-intelligence-engine",
   },
   {
     number: "04",
