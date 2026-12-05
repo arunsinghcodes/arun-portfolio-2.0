@@ -1,3 +1,6 @@
+"use client";
+
+import { MotionConfig } from "motion/react";
 import Navbar from "./Navbar";
 import HeroSection from "./HeroSection";
 import AboutSection from "./AboutSection";
@@ -14,19 +17,21 @@ export default function Portfolio({
   hasProfilePhoto?: boolean;
 }) {
   return (
-    <div className="relative min-h-screen">
-      <div className="cosmic-backdrop" aria-hidden="true" />
-      <Navbar />
-      <main>
-        <HeroSection />
-        <AboutSection hasProfilePhoto={hasProfilePhoto} />
-        <TechStackSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <AiSection />
-        <EngineeringSection />
-        <EducationAndContact />
-      </main>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen">
+        <div className="cosmic-backdrop" aria-hidden="true" />
+        <Navbar />
+        <main>
+          <HeroSection />
+          <AboutSection hasProfilePhoto={hasProfilePhoto} />
+          <TechStackSection />
+          <ExperienceSection />
+          <ProjectsSection />
+          <AiSection />
+          <EngineeringSection />
+          <EducationAndContact />
+        </main>
+      </div>
+    </MotionConfig>
   );
 }

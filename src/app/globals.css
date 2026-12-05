@@ -2,10 +2,10 @@
 
 :root {
   --bg-canvas: #070811;
-  --bg-card: rgba(15, 17, 30, 0.72);
-  --bg-card-hover: rgba(21, 24, 42, 0.85);
-  --border-subtle: rgba(167, 139, 250, 0.16);
-  --border-glow: rgba(168, 85, 247, 0.42);
+  --bg-card: rgba(18, 20, 38, 0.72);
+  --bg-card-hover: rgba(24, 27, 50, 0.84);
+  --border-subtle: rgba(192, 132, 252, 0.2);
+  --border-glow: rgba(192, 132, 252, 0.48);
   --text-primary: #f5f3ff;
   --text-secondary: #b4b2c7;
   --text-muted: #84829a;
@@ -36,42 +36,118 @@ pre,
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+@keyframes nebulaDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.03);
+    opacity: 1;
+  }
+}
+
 /* Ambient cosmic backdrop */
 .cosmic-backdrop {
   position: fixed;
-  inset: 0;
+  inset: -40px;
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(ellipse 65% 40% at 72% 12%, rgba(124, 58, 237, 0.18), transparent 65%),
-    radial-gradient(ellipse 50% 35% at 15% 22%, rgba(79, 70, 229, 0.12), transparent 60%),
-    radial-gradient(ellipse 60% 35% at 50% 62%, rgba(109, 40, 217, 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 38% at 72% 14%, rgba(139, 92, 246, 0.22), transparent 65%),
+    radial-gradient(ellipse 48% 34% at 16% 24%, rgba(79, 70, 229, 0.14), transparent 62%),
+    radial-gradient(ellipse 55% 36% at 50% 66%, rgba(124, 58, 237, 0.1), transparent 70%),
     linear-gradient(180deg, #070811 0%, #090a16 50%, #06070f 100%);
+  animation: nebulaDrift 16s ease-in-out infinite;
 }
 
 /* Gradient headline highlight */
 .gradient-text {
-  background: linear-gradient(95deg, #e0b3ff 0%, #a855f7 48%, #7dd3fc 100%);
+  background: linear-gradient(95deg, #e879f9 0%, #c084fc 45%, #8b5cf6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Glass panel surface */
+/* Neo-glass card surface (glassmorphism + subtle bevel depth) */
 .glass-card {
-  background: linear-gradient(155deg, rgba(20, 22, 38, 0.86) 0%, rgba(11, 13, 24, 0.9) 100%);
+  background: linear-gradient(
+    150deg,
+    rgba(27, 29, 54, 0.68) 0%,
+    rgba(13, 15, 29, 0.82) 55%,
+    rgba(10, 11, 22, 0.88) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid var(--border-subtle);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 12px 32px -12px rgba(0, 0, 0, 0.55);
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 16px 38px -16px rgba(0, 0, 0, 0.72);
+  transition:
+    border-color 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    background 0.28s ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(192, 132, 252, 0.42);
+  border-color: var(--border-glow);
+  background: linear-gradient(
+    150deg,
+    rgba(33, 35, 66, 0.76) 0%,
+    rgba(16, 18, 35, 0.88) 60%,
+    rgba(12, 13, 26, 0.92) 100%
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 16px 40px -12px rgba(124, 58, 237, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 22px 48px -14px rgba(139, 92, 246, 0.28);
+}
+
+/* Elevated neo-glass panel */
+.neo-glass-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 26, 62, 0.72) 0%,
+    rgba(14, 16, 32, 0.86) 52%,
+    rgba(22, 18, 46, 0.8) 100%
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(192, 132, 252, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 24px 60px -18px rgba(124, 58, 237, 0.26);
+}
+
+/* Frosted neo-glass pill */
+.neo-glass-pill {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 20px -10px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.22s ease, transform 0.22s ease, background 0.22s ease;
+}
+
+.neo-glass-pill:hover {
+  border-color: rgba(192, 132, 252, 0.5);
+  background: linear-gradient(
+    145deg,
+    rgba(168, 85, 247, 0.18) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
 }
 
 /* Subtle section separator */
@@ -81,40 +157,50 @@ pre,
 
 /* Primary purple CTA button */
 .btn-primary-glow {
-  background: linear-gradient(105deg, #a855f7 0%, #7c3aed 100%);
+  background: linear-gradient(105deg, #b87aff 0%, #9333ea 52%, #7c3aed 100%);
   box-shadow:
-    0 0 24px rgba(168, 85, 247, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    0 0 28px rgba(168, 85, 247, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
 }
 
 .btn-primary-glow:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   filter: brightness(1.08);
   box-shadow:
-    0 0 34px rgba(168, 85, 247, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 0 38px rgba(168, 85, 247, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 /* Laptop 3D perspective helper */
 .laptop-screen-tilt {
-  transform: perspective(1200px) rotateY(-10deg) rotateX(4deg);
+  transform: perspective(1300px) rotateY(-12deg) rotateX(3deg);
   transform-style: preserve-3d;
 }
 
 .laptop-base-tilt {
-  transform: perspective(1000px) rotateX(68deg);
+  transform: perspective(900px) rotateX(66deg) rotateZ(-1.5deg);
   transform-origin: top center;
+}
+
+.floating-card-tilt {
+  transform: perspective(1000px) rotateY(-8deg) rotateX(2deg);
 }
 
 @media (max-width: 1024px) {
   .laptop-screen-tilt {
     transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
   }
+  .floating-card-tilt {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .cosmic-backdrop {
+    animation: none;
   }
 }

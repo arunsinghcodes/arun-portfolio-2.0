@@ -1,13 +1,16 @@
+"use client";
+
 import { Calendar, MapPin } from "lucide-react";
 import { experience } from "@/lib/data";
 import { CompanyBadge } from "./TechIcons";
+import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 export default function ExperienceSection() {
   return (
     <section id="experience" className="section-divider py-10 lg:py-12">
       <div className="mx-auto grid max-w-[1220px] gap-6 px-5 sm:px-7 lg:grid-cols-[175px_1fr] lg:items-start">
         {/* Left Sidebar */}
-        <div className="pt-1">
+        <Reveal className="pt-1">
           <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-purple-400">
             / Experience
           </span>
@@ -18,19 +21,18 @@ export default function ExperienceSection() {
             A 5+ year journey of building products, automating workflows and solving real-world
             problems at scale.
           </p>
-        </div>
+        </Reveal>
 
         {/* Right Timeline */}
         <div className="relative pl-6 sm:pl-8">
-          {/* Vertical glowing purple spine */}
           <div
             aria-hidden="true"
             className="absolute top-6 bottom-6 left-[5px] w-px bg-gradient-to-b from-purple-400 via-purple-500/50 to-purple-500/10 sm:left-[7px]"
           />
 
-          <div className="space-y-4">
+          <StaggerContainer stagger={0.1} className="space-y-4">
             {experience.map((job) => (
-              <article key={job.company} className="relative">
+              <StaggerItem key={job.company} hoverLift={false} className="relative">
                 {/* Timeline node */}
                 <span
                   aria-hidden="true"
@@ -41,7 +43,7 @@ export default function ExperienceSection() {
                   }`}
                 />
 
-                <div className="glass-card rounded-xl p-4 sm:p-5">
+                <article className="glass-card rounded-2xl p-4 sm:p-5">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex items-center gap-3.5">
                       <CompanyBadge type={job.badge} />
@@ -73,10 +75,10 @@ export default function ExperienceSection() {
                       </li>
                     ))}
                   </ul>
-                </div>
-              </article>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </div>
     </section>

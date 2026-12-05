@@ -1,5 +1,8 @@
+"use client";
+
 import { ArrowUpRight, Calendar, GraduationCap, Mail } from "lucide-react";
 import { navItems } from "@/lib/data";
+import { Reveal } from "./MotionPrimitives";
 
 export default function EducationAndContact() {
   const year = new Date().getFullYear();
@@ -9,30 +12,32 @@ export default function EducationAndContact() {
       {/* Education Strip */}
       <section className="py-4">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-7">
-          <div className="glass-card grid items-center gap-3 rounded-xl px-5 py-3.5 sm:grid-cols-[175px_1fr_auto]">
-            <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-purple-400">
-              / Education
-            </span>
+          <Reveal>
+            <div className="glass-card grid items-center gap-3 rounded-2xl px-5 py-3.5 sm:grid-cols-[175px_1fr_auto]">
+              <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-purple-400">
+                / Education
+              </span>
 
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-purple-400/25 bg-purple-500/10 text-purple-300">
-                <GraduationCap className="h-4.5 w-4.5" />
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/10 text-purple-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+                  <GraduationCap className="h-4.5 w-4.5" />
+                </div>
+                <div>
+                  <h3 className="text-[13px] font-bold text-white">
+                    B.Tech in Computer Science &amp; Engineering
+                  </h3>
+                  <p className="text-[11.5px] text-[#a5a2bb]">
+                    Lovely Professional University (LPU)
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-[13px] font-bold text-white">
-                  B.Tech in Computer Science &amp; Engineering
-                </h3>
-                <p className="text-[11.5px] text-[#a5a2bb]">
-                  Lovely Professional University (LPU)
-                </p>
+
+              <div className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#b4b2c7]">
+                <Calendar className="h-3.5 w-3.5 text-purple-400" />
+                <span>2017 – 2021</span>
               </div>
             </div>
-
-            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#b4b2c7]">
-              <Calendar className="h-3.5 w-3.5 text-purple-400" />
-              <span>2017 – 2021</span>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -64,7 +69,7 @@ export default function EducationAndContact() {
           />
         </svg>
 
-        <div className="relative mx-auto max-w-[700px] px-5 sm:px-7">
+        <Reveal className="relative mx-auto max-w-[700px] px-5 sm:px-7">
           <h2 className="text-[28px] font-extrabold tracking-tight text-white sm:text-[34px]">
             Let&apos;s build something great together.
           </h2>
@@ -75,7 +80,7 @@ export default function EducationAndContact() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
               href="mailto:arunsinghsnd@gmail.com"
-              className="btn-primary-glow inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-[13px] font-bold text-white"
+              className="btn-primary-glow inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-[13px] font-bold text-[#0c0716]"
             >
               <Mail className="h-4 w-4" />
               <span>Get in Touch</span>
@@ -84,7 +89,7 @@ export default function EducationAndContact() {
               href="https://www.linkedin.com/in/arun-singh1999/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/[0.04] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:border-purple-400/60 hover:bg-purple-500/10"
+              className="neo-glass-pill inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-[13px] font-semibold text-white"
             >
               <span>LinkedIn</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-purple-300" />
@@ -93,13 +98,13 @@ export default function EducationAndContact() {
               href="https://github.com/arunsinghcodes"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/[0.04] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:border-purple-400/60 hover:bg-purple-500/10"
+              className="neo-glass-pill inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-[13px] font-semibold text-white"
             >
               <span>GitHub</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-purple-300" />
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Footer */}

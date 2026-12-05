@@ -1,6 +1,9 @@
+"use client";
+
 import { ArrowUpRight, ChevronDown, Code2, Github, Globe, Kanban, Layers3, Sparkles, Zap } from "lucide-react";
 import { projects, type ProjectItem } from "@/lib/data";
 import { CompanyBadge } from "./TechIcons";
+import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 function ImpactIcon({ type }: { type: ProjectItem["impactIcon"] }) {
   const cls = "h-4 w-4 shrink-0 text-purple-400 mt-0.5";
@@ -16,7 +19,7 @@ export default function ProjectsSection() {
     <section id="projects" className="section-divider py-10 lg:py-12">
       <div className="mx-auto grid max-w-[1220px] gap-6 px-5 sm:px-7 lg:grid-cols-[175px_1fr] lg:items-start">
         {/* Left Sidebar */}
-        <div className="pt-1">
+        <Reveal className="pt-1">
           <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-purple-400">
             / Featured Projects
           </span>
@@ -24,14 +27,17 @@ export default function ProjectsSection() {
             Real-world and personal projects that showcase product thinking, technical depth and
             impact.
           </p>
-        </div>
+        </Reveal>
 
         {/* Right 3-Column Project Cards */}
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
+        <StaggerContainer
+          stagger={0.07}
+          className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3"
+        >
           {projects.map((project) => (
-            <article
+            <StaggerItem
               key={project.number}
-              className="glass-card flex flex-col justify-between rounded-xl p-4"
+              className="glass-card flex flex-col justify-between rounded-2xl p-4"
             >
               <div>
                 {/* Header */}
@@ -56,7 +62,7 @@ export default function ProjectsSection() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`Open ${project.title}`}
-                      className="rounded-md p-1 text-[#b4b2c7] transition hover:bg-white/5 hover:text-white"
+                      className="rounded-md p-1 text-[#b4b2c7] transition hover:bg-white/10 hover:text-white"
                     >
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
@@ -72,7 +78,7 @@ export default function ProjectsSection() {
                   {project.stack.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-[10px] font-medium text-[#cbc7df]"
+                      className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] font-medium text-[#cbc7df]"
                     >
                       {tag}
                     </span>
@@ -87,7 +93,7 @@ export default function ProjectsSection() {
 
               <div className="mt-4 space-y-2.5">
                 {/* Impact Callout Box */}
-                <div className="flex items-start gap-2.5 rounded-lg border border-purple-400/25 bg-purple-500/[0.08] p-2.5 text-[11px] leading-[1.45] font-medium text-[#e6d6ff]">
+                <div className="flex items-start gap-2.5 rounded-xl border border-purple-400/25 bg-purple-500/[0.09] p-2.5 text-[11px] leading-[1.45] font-medium text-[#e6d6ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
                   <ImpactIcon type={project.impactIcon} />
                   <span>{project.impact}</span>
                 </div>
@@ -145,9 +151,9 @@ export default function ProjectsSection() {
                   )}
                 </details>
               </div>
-            </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );
