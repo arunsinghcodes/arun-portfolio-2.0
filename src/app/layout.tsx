@@ -2,6 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, JetBrains_Mono, Satisfy } from "next/font/google";
 import "./globals.css";
 
+const SITE_URL = "https://arunkumarsingh.netlify.app";
+const SITE_TITLE = "Arun Kumar Singh | Full Stack Engineer (React, Next.js, Node.js, AWS)";
+const SITE_DESCRIPTION =
+  "Portfolio of Arun Kumar Singh — Full Stack Software Engineer with 5+ years of experience building scalable web platforms, enterprise workflow automation, cloud architectures, and AI-powered products.";
+
 const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
@@ -21,25 +26,62 @@ const satisfy = Satisfy({
 });
 
 export const metadata: Metadata = {
-  title: "Arun Kumar Singh | Full Stack Engineer",
-  description:
-    "Portfolio of Arun Kumar Singh — Full Stack Engineer building scalable, reliable and AI-powered products.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Arun Kumar Singh",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: "Arun Kumar Singh Portfolio",
+  authors: [{ name: "Arun Kumar Singh", url: SITE_URL }],
+  creator: "Arun Kumar Singh",
+  publisher: "Arun Kumar Singh",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Arun Kumar Singh",
     "Full Stack Engineer",
+    "Software Engineer",
     "React",
     "Next.js",
     "TypeScript",
     "Node.js",
     "NestJS",
     "AWS",
-    "AI",
+    "Docker",
+    "Kubernetes",
+    "Terraform",
+    "PostgreSQL",
+    "MongoDB",
+    "Generative AI",
     "GenAI",
+    "System Design",
+    "DAZN",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Arun Kumar Singh | Full Stack Engineer",
-    description: "Building scalable, reliable and AI-powered products.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Arun Kumar Singh — Portfolio",
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 
