@@ -6,7 +6,7 @@ import { heroStats } from "@/lib/data";
 import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 function StatIcon({ type }: { type: (typeof heroStats)[number]["icon"] }) {
-  const cls = "h-5 w-5 text-purple-400";
+  const cls = "h-5 w-5 text-[var(--accent)]";
   if (type === "zap") return <Zap className={cls} />;
   if (type === "trending") return <TrendingUp className={cls} />;
   if (type === "chart") return <LineChart className={cls} />;
@@ -15,9 +15,13 @@ function StatIcon({ type }: { type: (typeof heroStats)[number]["icon"] }) {
 
 export default function AboutSection({ hasProfilePhoto }: { hasProfilePhoto: boolean }) {
   return (
-    <section id="about" className="section-divider border-b border-white/[0.07] py-10 lg:py-12">
+    <section
+      id="about"
+      style={{ borderColor: "var(--divider)" }}
+      className="section-divider border-b py-10 lg:py-12"
+    >
       <div className="mx-auto grid max-w-[1220px] items-center gap-8 px-5 sm:px-7 lg:grid-cols-[240px_1fr_320px] lg:gap-8">
-        {/* Profile Photo Frame (Neo-Glass Bezel + Unoptimized Crisp Resolution) */}
+        {/* Profile Photo Frame */}
         <Reveal>
           <div className="glass-card group relative mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl p-1.5 lg:mx-0">
             {hasProfilePhoto ? (
@@ -32,19 +36,15 @@ export default function AboutSection({ hasProfilePhoto }: { hasProfilePhoto: boo
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070811]/35 via-transparent to-purple-400/10"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/10"
                 />
               </div>
             ) : (
-              <div className="relative flex aspect-[5/4] w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#1d1936] via-[#121426] to-[#0a0c18] p-4">
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-6 h-28 w-28 rounded-full bg-purple-500/25 blur-2xl"
-                />
-                <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-purple-400/40 bg-[#181a30]/90 text-2xl font-extrabold tracking-tight text-purple-200 shadow-[0_0_25px_rgba(168,85,247,0.3)]">
+              <div className="relative flex aspect-[5/4] w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-[var(--accent-soft-bg)] p-4">
+                <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--accent-soft-border)] bg-[var(--bg-canvas)] text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
                   AS
                 </div>
-                <span className="mt-2.5 font-mono text-[10px] tracking-[0.16em] text-[#9e9ab8]">
+                <span className="mt-2.5 font-mono text-[10px] tracking-[0.16em] text-[var(--text-muted)]">
                   ARUN KUMAR SINGH
                 </span>
               </div>
@@ -53,27 +53,27 @@ export default function AboutSection({ hasProfilePhoto }: { hasProfilePhoto: boo
         </Reveal>
 
         {/* Bio Column */}
-        <Reveal delay={0.08}>
+        <Reveal delay={0.08} className="min-w-0">
           <div>
-            <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-purple-400">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[var(--accent)]">
               / About Me
             </span>
-            <h2 className="mt-1.5 text-[23px] font-extrabold leading-[1.2] tracking-[-0.025em] text-white sm:text-[26px]">
+            <h2 className="mt-1.5 text-[23px] font-extrabold leading-[1.2] tracking-[-0.025em] text-[var(--text-primary)] sm:text-[26px]">
               A builder, problem solver and product engineer.
             </h2>
-            <p className="mt-3 text-[13px] leading-[1.7] text-[#b4b2c7]">
+            <p className="mt-3 text-[13px] leading-[1.7] text-[var(--text-secondary)]">
               I&apos;m Arun Kumar Singh, a Software Engineer at DAZN, passionate about building
               robust, scalable and user-focused solutions. I enjoy working across the stack,
               automating real-world workflows and integrating Generative AI to solve complex
               problems.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] font-medium text-[#d4d0e6]">
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] font-semibold text-[var(--text-primary)]">
               <span className="neo-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1">
-                <MapPin className="h-3.5 w-3.5 text-purple-400" />
+                <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" />
                 Hyderabad, India
               </span>
               <span className="neo-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1">
-                <BriefcaseBusiness className="h-3.5 w-3.5 text-purple-400" />
+                <BriefcaseBusiness className="h-3.5 w-3.5 text-[var(--accent)]" />
                 5+ Years of Professional Experience
               </span>
             </div>
@@ -81,21 +81,21 @@ export default function AboutSection({ hasProfilePhoto }: { hasProfilePhoto: boo
         </Reveal>
 
         {/* 2x2 Neo-Glass Stats Grid */}
-        <StaggerContainer className="glass-card grid grid-cols-2 divide-x divide-y divide-white/[0.08] overflow-hidden rounded-2xl">
+        <StaggerContainer className="glass-card grid grid-cols-2 divide-x divide-y divide-[var(--divider)] overflow-hidden rounded-2xl">
           {heroStats.map((stat) => (
             <StaggerItem
               key={stat.label}
               hoverLift={false}
-              className="flex items-start gap-2.5 p-4 transition-colors hover:bg-purple-500/[0.06]"
+              className="flex items-start gap-2.5 p-4 transition-colors hover:bg-[var(--accent-hover-bg)]"
             >
               <div className="mt-0.5 shrink-0">
                 <StatIcon type={stat.icon} />
               </div>
               <div>
-                <div className="text-[22px] font-extrabold leading-none tracking-tight text-white">
+                <div className="text-[22px] font-extrabold leading-none tracking-tight text-[var(--text-primary)]">
                   {stat.value}
                 </div>
-                <div className="mt-1.5 text-[11px] leading-[1.35] text-[#9e9bb4]">
+                <div className="mt-1.5 text-[11px] leading-[1.35] text-[var(--text-muted)]">
                   {stat.label}
                 </div>
               </div>

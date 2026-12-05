@@ -86,8 +86,8 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "cloud",
     title: "Cloud & DevOps",
-    summary: "AWS, Docker, CI/CD",
-    icons: ["aws", "docker", "cicd"],
+    summary: "AWS, Docker, Kubernetes, Terraform, CI/CD",
+    icons: ["aws", "docker", "kubernetes", "terraform", "cicd"],
   },
   {
     id: "data",
