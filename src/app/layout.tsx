@@ -3,9 +3,9 @@ import { Manrope, JetBrains_Mono, Satisfy } from "next/font/google";
 import "./globals.css";
 
 const SITE_URL = "https://arunkumarsingh.netlify.app";
-const SITE_TITLE = "Arun Kumar Singh | Full Stack Engineer (React, Next.js, Node.js, AWS)";
+const SITE_TITLE = "Arun Kumar Singh | Full Stack Engineer & GenAI";
 const SITE_DESCRIPTION =
-  "Portfolio of Arun Kumar Singh — Full Stack Software Engineer with 5+ years of experience building scalable web platforms, enterprise workflow automation, cloud architectures, and AI-powered products.";
+  "Full Stack Engineer with 5+ years of experience building enterprise web platforms, workflow automation and AI-powered applications using Google Gemini, OpenAI APIs, LLM integrations and structured AI outputs, cloud architectures.";
 
 const manrope = Manrope({
   subsets: ["latin"],
