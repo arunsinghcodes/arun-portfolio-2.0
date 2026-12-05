@@ -189,7 +189,7 @@ export default function HeroSection() {
                 <span className="text-amber-300">const</span>{" "}
                 <span className="text-sky-300">arun</span> = {"{\n"}
                 {"  "}role: <span className="text-emerald-300">&quot;Full Stack Engineer&quot;</span>,
-                {"\n  "}stack: [<span className="text-amber-200">&quot;TS&quot;</span>,{" "}
+                {"\n  "}stack: [<span className="text-amber-200">&quot;TS/JS&quot;</span>,{" "}
                 <span className="text-amber-200">&quot;React&quot;</span>,{" "}
                 <span className="text-amber-200">&quot;Next.js&quot;</span>,{" "}
                 <span className="text-amber-200">&quot;Node.js&quot;</span>,{" "}
