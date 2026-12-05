@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BriefcaseBusiness, Clock, LineChart, MapPin, TrendingUp, Zap } from "lucide-react";
 import { heroStats } from "@/lib/data";
 
@@ -16,12 +17,20 @@ export default function AboutSection({ hasProfilePhoto }: { hasProfilePhoto: boo
         {/* Profile Photo Frame */}
         <div className="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-xl border border-purple-400/30 bg-[#101223] shadow-[0_12px_35px_rgba(88,28,135,0.22)] lg:mx-0">
           {hasProfilePhoto ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src="/profile.jpg"
-              alt="Arun Kumar Singh"
-              className="aspect-[4/3] w-full object-cover"
-            />
+            <div className="relative aspect-[5/4] w-full overflow-hidden">
+              <Image
+                src="/profile.jpg"
+                alt="Arun Kumar Singh"
+                fill
+                sizes="(max-width: 1024px) 260px, 240px"
+                className="object-cover object-[50%_22%]"
+                priority
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070811]/45 via-transparent to-purple-500/10"
+              />
+            </div>
           ) : (
             <div className="relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#1d1936] via-[#121426] to-[#0a0c18] p-4">
               <div
