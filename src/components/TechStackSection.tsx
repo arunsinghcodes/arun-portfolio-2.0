@@ -32,12 +32,12 @@ export default function TechStackSection() {
         {/* 6 Warm Neo-Glass Tech Category Cards */}
         <StaggerContainer
           stagger={0.06}
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.35fr_1.05fr_1.05fr_0.82fr_1.25fr_0.82fr]"
+          className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.35fr_1.05fr_1.05fr_0.82fr_1.25fr_0.82fr]"
         >
           {skillGroups.map((group) => (
             <StaggerItem
               key={group.id}
-              className="glass-card group flex flex-col justify-between rounded-2xl p-4"
+              className="glass-card group flex min-w-0 flex-col justify-between rounded-2xl p-4"
             >
               <div>
                 <div className="flex items-center gap-2">

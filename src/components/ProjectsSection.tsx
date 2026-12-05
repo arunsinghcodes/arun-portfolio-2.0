@@ -32,12 +32,12 @@ export default function ProjectsSection() {
         {/* Right 3-Column Project Cards */}
         <StaggerContainer
           stagger={0.07}
-          className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3"
+          className="grid min-w-0 grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3"
         >
           {projects.map((project) => (
             <StaggerItem
               key={project.number}
-              className="glass-card flex flex-col justify-between rounded-2xl p-4"
+              className="glass-card flex min-w-0 flex-col justify-between rounded-2xl p-4"
             >
               <div>
                 {/* Header */}

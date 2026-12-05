@@ -45,9 +45,9 @@ export default function ExperienceSection() {
 
                 <article className="glass-card rounded-2xl p-4 sm:p-5">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="flex items-center gap-3.5">
+                    <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3.5">
                       <CompanyBadge type={job.badge} />
-                      <div>
+                      <div className="min-w-0">
                         <h3 className="text-[14.5px] font-bold leading-snug text-[#2d1e14]">
                           {job.role}
                         </h3>

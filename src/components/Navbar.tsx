@@ -69,12 +69,12 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <a
             href="/resume.pdf"
             target="_blank"
             rel="noreferrer"
-            className="neo-glass-pill inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[12px] font-semibold text-[#2d1e14]"
+            className="neo-glass-pill inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-[#2d1e14] sm:gap-2 sm:px-3.5 sm:py-2 sm:text-[12px]"
           >
             <span>Download Resume</span>
             <Download className="h-3.5 w-3.5 text-[#a4632d]" />

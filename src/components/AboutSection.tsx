@@ -49,7 +49,7 @@ export default function AboutSection({ hasProfilePhoto }: { hasProfilePhoto: boo
         </Reveal>
 
         {/* Bio Column */}
-        <Reveal delay={0.08}>
+        <Reveal delay={0.08} className="min-w-0">
           <div>
             <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#a4632d]">
               / About Me
