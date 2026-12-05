@@ -93,14 +93,14 @@ export const skillGroups: SkillGroup[] = [
     id: "data",
     title: "Data",
     summary: "PostgreSQL, MongoDB, SQL",
-    icons: ["postgres", "mongodb"],
+    icons: ["postgres", "mongodb", "sql"],
   },
   {
     id: "ai",
     title: "AI & Dev Tools",
     summary:
       "Gemini LLM, OpenAI API, Prompt Engineering, Structured Outputs, Google Antigravity, GitHub Copilot, Cursor",
-    icons: ["gemini", "openai", "antigravity", "cursor"],
+    icons: ["gemini", "openai", "antigravity", "copilot", "vscode"],
   },
   {
     id: "testing",

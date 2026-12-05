@@ -87,7 +87,10 @@ export default function HeroSection() {
                 key={badge.label}
                 className="inline-flex items-center gap-1.5 rounded-md border border-purple-400/20 bg-[#101222]/85 px-2.5 py-1.5 text-[11px] font-medium text-[#dad6ee]"
               >
-                <TechLogo name={badge.icon} className="h-3.5 w-3.5" />
+                <TechLogo
+                  name={badge.icon}
+                  className={badge.icon === "aws" ? "h-4 w-5" : "h-4 w-4"}
+                />
                 <span>{badge.label}</span>
               </span>
             ))}
@@ -107,7 +110,7 @@ export default function HeroSection() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/[0.03] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:border-purple-400/60 hover:bg-purple-500/10"
             >
-              <span>Download Résumé</span>
+              <span>Download Resume</span>
               <Download className="h-3.5 w-3.5 text-purple-300" />
             </a>
           </div>

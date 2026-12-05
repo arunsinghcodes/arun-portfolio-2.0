@@ -71,7 +71,7 @@ export default function Navbar() {
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-3.5 py-2 text-[12px] font-semibold text-white transition hover:border-purple-400/60 hover:bg-purple-500/10"
           >
-            <span>Download Résumé</span>
+            <span>Download Resume</span>
             <Download className="h-3.5 w-3.5 text-purple-300" />
           </a>
 

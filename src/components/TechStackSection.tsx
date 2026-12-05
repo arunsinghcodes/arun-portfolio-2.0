@@ -1,5 +1,16 @@
+import { Cloud, Database, Layers3, Monitor, Settings, Sparkles } from "lucide-react";
 import { skillGroups } from "@/lib/data";
 import { TechLogo } from "./TechIcons";
+
+function CategoryHeaderIcon({ id }: { id: string }) {
+  const cls = "h-4.5 w-4.5 shrink-0 text-purple-400";
+  if (id === "frontend") return <Monitor className={cls} />;
+  if (id === "backend") return <Layers3 className={cls} />;
+  if (id === "cloud") return <Cloud className={cls} />;
+  if (id === "data") return <Database className={cls} />;
+  if (id === "ai") return <Sparkles className={cls} />;
+  return <Settings className={cls} />;
+}
 
 export default function TechStackSection() {
   return (
@@ -7,32 +18,49 @@ export default function TechStackSection() {
       <div className="mx-auto grid max-w-[1220px] gap-6 px-5 sm:px-7 lg:grid-cols-[175px_1fr] lg:items-start">
         {/* Left Sidebar Heading */}
         <div className="pt-1">
-          <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-purple-400">
-            / Tech Stack
-          </span>
-          <p className="mt-2.5 text-[12px] leading-[1.65] text-[#9f9cb5]">
+          <h2 className="text-[19px] font-bold tracking-tight text-white">
+            <span className="font-mono text-purple-400">/</span> Tech Stack
+          </h2>
+          <p className="mt-2.5 text-[12px] leading-[1.6] text-[#b4b2c7]">
             Technologies and tools I use to design, build, automate and deliver scalable products.
           </p>
         </div>
 
-        {/* 6 Tech Category Cards */}
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+        {/* 6 Tech Category Cards matching target proportions */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.35fr_1.05fr_0.92fr_0.82fr_1.3fr_0.82fr]">
           {skillGroups.map((group) => (
             <div
               key={group.id}
-              className="glass-card flex flex-col rounded-xl p-3.5"
+              className="glass-card flex flex-col justify-between rounded-xl border-purple-400/20 p-4"
             >
-              <div className="mb-3 rounded-md border border-purple-400/20 bg-purple-500/[0.08] px-2.5 py-1 text-center text-[11.5px] font-bold text-[#e6d5ff]">
-                {group.title}
+              <div>
+                {/* Header: Purple outline icon + Title */}
+                <div className="flex items-center gap-2">
+                  <CategoryHeaderIcon id={group.id} />
+                  <h3 className="text-[13.5px] font-bold tracking-tight text-[#e9d5ff]">
+                    {group.title}
+                  </h3>
+                </div>
+
+                {/* Large authentic brand icons */}
+                <div className="my-4 flex flex-wrap items-center gap-x-3.5 gap-y-3">
+                  {group.icons.map((icon) => (
+                    <TechLogo
+                      key={icon}
+                      name={icon}
+                      className={
+                        icon === "api"
+                          ? "h-8 w-12"
+                          : icon === "aws"
+                          ? "h-8 w-10"
+                          : "h-8 w-8 sm:h-9 sm:w-9"
+                      }
+                    />
+                  ))}
+                </div>
               </div>
 
-              <div className="my-1 flex min-h-[68px] flex-wrap items-center justify-center gap-2.5 px-1">
-                {group.icons.map((icon) => (
-                  <TechLogo key={icon} name={icon} className="h-7 w-7" />
-                ))}
-              </div>
-
-              <p className="mt-3 text-center text-[10.5px] leading-[1.5] text-[#a5a2bb]">
+              <p className="mt-1 text-left text-[11px] leading-[1.5] text-[#c2bfd6]">
                 {group.summary}
               </p>
             </div>
