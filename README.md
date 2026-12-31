@@ -61,5 +61,5 @@ npm start
 ## Connect
 
 - **Email:** [arunsinghsnd@gmail.com](mailto:arunsinghsnd@gmail.com)
-- **LinkedIn:** [linkedin.com/in/arun-singh1999](https://www.linkedin.com/in/arun-singh1999/)
+- **LinkedIn:** [linkedin.com/in/arun-singh1999](https://www.linkedin.com/in/arunsinghcodes/)
 - **GitHub:** [github.com/arunsinghcodes](https://github.com/arunsinghcodes)
