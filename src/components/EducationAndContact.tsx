@@ -92,7 +92,7 @@ export default function EducationAndContact() {
               <span>Get in Touch</span>
             </a>
             <a
-              href="https://www.linkedin.com/in/arun-singh1999/"
+              href="https://www.linkedin.com/in/arunsinghcodes/"
               target="_blank"
               rel="noreferrer"
               className="neo-glass-pill inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-[13px] font-semibold text-[var(--text-primary)]"
